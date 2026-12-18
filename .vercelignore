@@ -1,0 +1,12 @@
+.env
+.env.*
+node_modules
+.vercel
+*.postman_collection.json
+*.docx
+*.jpeg
+*.jpg
+*.png
+~$*
+scripts/deploy-vercel.mjs
+scripts/vercel-env.mjs

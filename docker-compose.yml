@@ -1,0 +1,21 @@
+services:
+  moov-access:
+    build:
+      context: .
+      args:
+        PUBLIC_BASE: /accesmangment/
+    image: moov-access
+    container_name: moov-access
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    networks:
+      - pnam
+
+networks:
+  pnam:
+    external: true
+    name: pnam

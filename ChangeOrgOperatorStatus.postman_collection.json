@@ -1,0 +1,106 @@
+{
+	"info": {
+		"_postman_id": "8e3a96b6-e0b5-4014-b94f-af080f117f8a",
+		"name": "ChangeOrgOperatorStatus",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "ChangeOrgOperatorStatus",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:api=\"http://cps.huawei.com/synccpsinterface/api_requestmgr\" xmlns:req=\"http://cps.huawei.com/synccpsinterface/request\" xmlns:com=\"http://cps.huawei.com/synccpsinterface/common\" xmlns:cus=\"http://cps.huawei.com/cpsinterface/customizedrequest\">\r\n    <soapenv:Header/>\r\n    <soapenv:Body>\r\n        <api:Request>\r\n            <req:Header>\r\n                <req:Version>1.0</req:Version>\r\n                <req:CommandID>ChangeOrgOperatorStatus</req:CommandID>\r\n                <req:Caller>\r\n                    <req:CallerType>2</req:CallerType>\r\n                    <req:ThirdPartyID>Moov</req:ThirdPartyID>\r\n                    <req:Password>poQIYI6iouXhNiQp7Rs2AmqJuawq53BgJtLimBCbiFsZVXkZUKUFkbx/q0h9431ACGqVf8SqOpguFk+Bilf2e0gKOQQThUPPIz8vOyppsa9qs1Ly8p93xBuqm/k6Z5/nv1Q20bbqIwmuoSsv83a4TkCNFXSK0pnG6+U+SNyI2EfH9Mou91ryePMODoGEUelHHjEZHe/4dQMOE7xUiGb3AqT605GIvZzGeDeeSYEmBD11RRByHJzyGYjG6IyES3++7xoJpeaLp74eqS96FOIXD+zsL+LQYUJ4ddDpqp6OAcfFq+eI411V0SjiTte0gU0PahuMwUzOovsLO2P226LnJumTpg06FbeCFPf9AM7g0JXHe+uGDcWoXXDuz9naCNBfIzdj8Y8fJy/gpSSXhwTxlQoZkEAGVEqvDfuvYjq0FrjmC+US5t7xr2joF4Uyz2xVT9+bRLay4ZC2kgujUOiSVtdZb1tYLz+PMxTBSqM65LBMA/pLmwm+oL1hXiOxyV8hOSOACd6NwCFNr7nbfTCgXVrK0hHNSabcV55mca+7v7e3W/AS2uHRHq0CrohRA6jvlfoxPnFEB/JVFgXlJL/INLPCa4jvIUXlV27WwfUu7lapr3HhK3UqfJr/I/r2fAJJFjVVgMoyDiUMrr/etKyKnbot/4T4/LromVGXzjx0uCg=</req:Password>\r\n                </req:Caller>\r\n                <req:KeyOwner>1</req:KeyOwner>\r\n                <req:Timestamp>20150101010101</req:Timestamp>\r\n            </req:Header>\r\n            <req:Body>\r\n                <req:Identity>\r\n                    <req:Initiator>\r\n                        <req:IdentifierType>14</req:IdentifierType>\r\n                        <req:Identifier>Moov</req:Identifier>\r\n                        <req:SecurityCredential>poQIYI6iouXhNiQp7Rs2AmqJuawq53BgJtLimBCbiFsZVXkZUKUFkbx/q0h9431ACGqVf8SqOpguFk+Bilf2e0gKOQQThUPPIz8vOyppsa9qs1Ly8p93xBuqm/k6Z5/nv1Q20bbqIwmuoSsv83a4TkCNFXSK0pnG6+U+SNyI2EfH9Mou91ryePMODoGEUelHHjEZHe/4dQMOE7xUiGb3AqT605GIvZzGeDeeSYEmBD11RRByHJzyGYjG6IyES3++7xoJpeaLp74eqS96FOIXD+zsL+LQYUJ4ddDpqp6OAcfFq+eI411V0SjiTte0gU0PahuMwUzOovsLO2P226LnJumTpg06FbeCFPf9AM7g0JXHe+uGDcWoXXDuz9naCNBfIzdj8Y8fJy/gpSSXhwTxlQoZkEAGVEqvDfuvYjq0FrjmC+US5t7xr2joF4Uyz2xVT9+bRLay4ZC2kgujUOiSVtdZb1tYLz+PMxTBSqM65LBMA/pLmwm+oL1hXiOxyV8hOSOACd6NwCFNr7nbfTCgXVrK0hHNSabcV55mca+7v7e3W/AS2uHRHq0CrohRA6jvlfoxPnFEB/JVFgXlJL/INLPCa4jvIUXlV27WwfUu7lapr3HhK3UqfJr/I/r2fAJJFjVVgMoyDiUMrr/etKyKnbot/4T4/LromVGXzjx0uCg=</req:SecurityCredential>\r\n                    </req:Initiator>\r\n                    <req:ReceiverParty>\r\n                        <req:IdentifierType>12</req:IdentifierType>\r\n                        <req:Identifier>22244556677</req:Identifier>\r\n                        <req:ShortCode>1234</req:ShortCode>\r\n                    </req:ReceiverParty>\r\n                </req:Identity>\r\n                <req:ChangeOrgOperatorStatusRequest>\r\n                    <req:IdentityStatus>06</req:IdentityStatus>\r\n                </req:ChangeOrgOperatorStatusRequest>\r\n                <req:Remark>Change organization operator status.</req:Remark>\r\n            </req:Body>\r\n        </api:Request>\r\n    </soapenv:Body>\r\n</soapenv:Envelope>",
+					"options": {
+						"raw": {
+							"language": "text"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://41.188.122.234:30001/payment/services/SYNCAPIRequestMgrService",
+					"protocol": "http",
+					"host": [
+						"41",
+						"188",
+						"122",
+						"234"
+					],
+					"port": "30001",
+					"path": [
+						"payment",
+						"services",
+						"SYNCAPIRequestMgrService"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "ChangeOrgOperatorStatus",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:api=\"http://cps.huawei.com/synccpsinterface/api_requestmgr\" xmlns:req=\"http://cps.huawei.com/synccpsinterface/request\" xmlns:com=\"http://cps.huawei.com/synccpsinterface/common\" xmlns:cus=\"http://cps.huawei.com/cpsinterface/customizedrequest\">\r\n    <soapenv:Header/>\r\n    <soapenv:Body>\r\n        <api:Request>\r\n            <req:Header>\r\n                <req:Version>1.0</req:Version>\r\n                <req:CommandID>ChangeOrgOperatorStatus</req:CommandID>\r\n                <req:Caller>\r\n                    <req:CallerType>2</req:CallerType>\r\n                    <req:ThirdPartyID>Moov</req:ThirdPartyID>\r\n                    <req:Password>poQIYI6iouXhNiQp7Rs2AmqJuawq53BgJtLimBCbiFsZVXkZUKUFkbx/q0h9431ACGqVf8SqOpguFk+Bilf2e0gKOQQThUPPIz8vOyppsa9qs1Ly8p93xBuqm/k6Z5/nv1Q20bbqIwmuoSsv83a4TkCNFXSK0pnG6+U+SNyI2EfH9Mou91ryePMODoGEUelHHjEZHe/4dQMOE7xUiGb3AqT605GIvZzGeDeeSYEmBD11RRByHJzyGYjG6IyES3++7xoJpeaLp74eqS96FOIXD+zsL+LQYUJ4ddDpqp6OAcfFq+eI411V0SjiTte0gU0PahuMwUzOovsLO2P226LnJumTpg06FbeCFPf9AM7g0JXHe+uGDcWoXXDuz9naCNBfIzdj8Y8fJy/gpSSXhwTxlQoZkEAGVEqvDfuvYjq0FrjmC+US5t7xr2joF4Uyz2xVT9+bRLay4ZC2kgujUOiSVtdZb1tYLz+PMxTBSqM65LBMA/pLmwm+oL1hXiOxyV8hOSOACd6NwCFNr7nbfTCgXVrK0hHNSabcV55mca+7v7e3W/AS2uHRHq0CrohRA6jvlfoxPnFEB/JVFgXlJL/INLPCa4jvIUXlV27WwfUu7lapr3HhK3UqfJr/I/r2fAJJFjVVgMoyDiUMrr/etKyKnbot/4T4/LromVGXzjx0uCg=</req:Password>\r\n                </req:Caller>\r\n                <req:KeyOwner>1</req:KeyOwner>\r\n                <req:Timestamp>20150101010101</req:Timestamp>\r\n            </req:Header>\r\n            <req:Body>\r\n                <req:Identity>\r\n                    <req:Initiator>\r\n                        <req:IdentifierType>14</req:IdentifierType>\r\n                        <req:Identifier>Moov</req:Identifier>\r\n                        <req:SecurityCredential>poQIYI6iouXhNiQp7Rs2AmqJuawq53BgJtLimBCbiFsZVXkZUKUFkbx/q0h9431ACGqVf8SqOpguFk+Bilf2e0gKOQQThUPPIz8vOyppsa9qs1Ly8p93xBuqm/k6Z5/nv1Q20bbqIwmuoSsv83a4TkCNFXSK0pnG6+U+SNyI2EfH9Mou91ryePMODoGEUelHHjEZHe/4dQMOE7xUiGb3AqT605GIvZzGeDeeSYEmBD11RRByHJzyGYjG6IyES3++7xoJpeaLp74eqS96FOIXD+zsL+LQYUJ4ddDpqp6OAcfFq+eI411V0SjiTte0gU0PahuMwUzOovsLO2P226LnJumTpg06FbeCFPf9AM7g0JXHe+uGDcWoXXDuz9naCNBfIzdj8Y8fJy/gpSSXhwTxlQoZkEAGVEqvDfuvYjq0FrjmC+US5t7xr2joF4Uyz2xVT9+bRLay4ZC2kgujUOiSVtdZb1tYLz+PMxTBSqM65LBMA/pLmwm+oL1hXiOxyV8hOSOACd6NwCFNr7nbfTCgXVrK0hHNSabcV55mca+7v7e3W/AS2uHRHq0CrohRA6jvlfoxPnFEB/JVFgXlJL/INLPCa4jvIUXlV27WwfUu7lapr3HhK3UqfJr/I/r2fAJJFjVVgMoyDiUMrr/etKyKnbot/4T4/LromVGXzjx0uCg=</req:SecurityCredential>\r\n                    </req:Initiator>\r\n                    <req:ReceiverParty>\r\n                        <req:IdentifierType>12</req:IdentifierType>\r\n                        <req:Identifier>22244556677</req:Identifier>\r\n                        <req:ShortCode>1234</req:ShortCode>\r\n                    </req:ReceiverParty>\r\n                </req:Identity>\r\n                <req:ChangeOrgOperatorStatusRequest>\r\n                    <req:IdentityStatus>06</req:IdentityStatus>\r\n                </req:ChangeOrgOperatorStatusRequest>\r\n                <req:Remark>Change organization operator status.</req:Remark>\r\n            </req:Body>\r\n        </api:Request>\r\n    </soapenv:Body>\r\n</soapenv:Envelope>",
+							"options": {
+								"raw": {
+									"language": "text"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://41.188.122.234:30001/payment/services/SYNCAPIRequestMgrService",
+							"protocol": "http",
+							"host": [
+								"41",
+								"188",
+								"122",
+								"234"
+							],
+							"port": "30001",
+							"path": [
+								"payment",
+								"services",
+								"SYNCAPIRequestMgrService"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "xml",
+					"header": [
+						{
+							"key": "Server",
+							"value": "nslb"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 15 Oct 2026 17:21:47 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/xml;charset=UTF-8"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Set-Cookie",
+							"value": "AG_30002=E4160DEDBC7A8B5D96FB54E9856B833B4DA112F762642533; Path=/payment; Secure; HttpOnly"
+						}
+					],
+					"cookie": [],
+					"body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <soapenv:Body>\n        <api:Result xmlns:api=\"http://cps.huawei.com/synccpsinterface/api_requestmgr\" xmlns:res=\"http://cps.huawei.com/synccpsinterface/result\">\n            <res:Header>\n                <res:Version>1.0</res:Version>\n                <res:ConversationID>AG_20261015_701378115da4d001B57I</res:ConversationID>\n            </res:Header>\n            <res:Body>\n                <res:ResultType>0</res:ResultType>\n                <res:ResultCode>0</res:ResultCode>\n                <res:ResultDesc>Process service request successfully.</res:ResultDesc>\n                <res:ChangeOrgOperatorStatusResult>\n                    <res:BOCompletedTime>20261015172147</res:BOCompletedTime>\n                    <res:OldStatus>Active</res:OldStatus>\n                </res:ChangeOrgOperatorStatusResult>\n            </res:Body>\n        </api:Result>\n    </soapenv:Body>\n</soapenv:Envelope>"
+				}
+			]
+		}
+	]
+}

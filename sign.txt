@@ -1,0 +1,60 @@
+import java.security.*;
+import java.security.spec.MGF1ParameterSpec;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.PSSParameterSpec;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.*;
+import java.util.Base64;
+
+public class PaymentSigner {
+	access_token=InApp:736c68d8e3a6dd6c202dfbcdfd423af24141461c451e4f30&appid=1000000209&method=payment.authtoken&nonce_str=5K8264ILTKCH16CQ2502SI8ZNMTM67VS&resource_type=OpenId&timestamp=1600999253&trade_type=InApp&version=1.0
+    public static void main(String[] args) throws Exception {
+        Map<String, String> params = new HashMap<>();
+        params.put("access_token", "InApp:34b24dec005980e1442e8ed3f5e0be415fcb1438288161b1");
+        params.put("appid", "1000000209");
+        params.put("method", "payment.authtoken");
+        params.put("nonce_str", "5K8264ILTKCH16CQ2502SI8ZNMTM67VS");
+        params.put("resource_type", "OpenId");
+        params.put("timestamp", "1600999253");
+        params.put("trade_type", "InApp");
+        params.put("version", "1.0");
+
+        String privateKey = "MIIG/gIBADANBgkqhkiG9w0BAQEFAASCBugwggbkAgEAAoIBgQCKTQ6oIekFKRW4BcfaTvmPBOy60wM4S8OXSqvi3/18RDI9ok+V1WDx4m99WbF1pBY5nb6XRtC/5fUe7C/wTXRlyAlVKB4zaGK00XbaHXZoe/SWIRGrW6m31vQKmco+vR/Mi+byR3zUsr2ZeO+3SB+9hD+b1IyOwsfaTc9VK9NNpof3+mZFZ81vRyhqtaIB0RL5bhSv+n7x2buefqAe87nJDFpzzEU3xApHXx0oiHOKAwgPfY2vAkrwfOu5Sf1u+WHZdxrN0+sxeFI4kUMDHF1sg+rLsCG8n0WdUJySMgg/4wg3VylAlVF/qwXoFH2264H+x+38dkFRWFfx+c1gXbisSBb7d65SQDM8d65pBKEhaLHNB4CRtmMr4EhNIab5BWnR032sDXZkDcbBClWRxx4bf/WkBDfrEmaBuBvYHuE/MmHgX0ZnJg6FaQm+JOgyH+f1Cmkl0RTCmkWe4kMmNzeX+G3cr/N0WfBhnuZRCsf+DqB4hsARTBw2UNxDBe3GjFkCAwEAAQKCAYAB0KpWNFC6ubvwXPoPIE137i59sraGev8TiZ45JWuuIXZ/1tUg0Cq8Lfa84EwbEUbd5Xc6hMpJVHcru1mTN68FBXOy54qC7fYqrZuX1/5ld2gBvugclcDD2gk8qOFNwr1rubPTnvLRV1Gz9ZF+2C5bdkR/8vGPz5hgIfiMQ32b1alP7LxCIa9BbD+Ia/8W80OinKpel2TqX2tOFJcdJOF9tSDsR2Rqq5Lfdiz7qtPKXkkRK/qLrxXk81zEIyeVeOYmDDsDTPyJoZms6pAUasggtsUhgFvFMU1oWu3p4AK3tmrgxYr30Knb17z3NT6opHWyvq3ZTInGQpgEaZ6ju5QQdaOg0fBUljuaqh5c7NWRbjXdCZ+EYjgwWvQ84qRdgskHwGPdQ3CQFKxCkLGmGW5XNT9vY/eNoStnXl1HxVmUzQBjJjJrz0aqoKuCgIVGwtrnrdzyT2Wiswy0e+uzsXh5hQepCvqEelKKBGCABOwM7O5lHCILIqL5c/tUaX+/uXECgcEAvDhiPmi6USNE7KeqVvJwveavC34bCUb4klZ/ldcVcT3s5cvmG4OQKFDvomahTePV0A2hiEeyeIXG7aIXkwUg9avdmB+AN8or+Ue4Ez5iE1d9mjo2jvnrw45tHvFiY6t4iWsokV6t7Z3EK3uii8EcoJjlIKaLM+58+PmrVKMyo27Tu+eHAxhtyrb2v9mx3x9FbLgub9tNvf73/qMq491hVIWN0hOoOvloMi+B91WBTw9y+pJDtiXrU801Z4KwCkyxAoHBALwaugoBd+aUIgOg+b5SwtQ4dQBNB52PHBKm/n/kwuWFt4TClmmFx5bxFIolZkjGsAct5oWNcXqMw4m3DFhZby/fILvoMFP1njqs/xCgyLR4xDcfHxNLwRYOfUnUX8VpQh2vGNNPQgn0imHIhl2wdGYUTI5oS2YBtkF+N+xlg+2M9VaheC48I8pCH72DRR82dOkLw9R6BCcKH/d9SBHJI2PaGX/yjTyfz42MevbOXjRg0SPDs/huS/FMGLukhyWEKQKBwQCEtrT/EFUfVOEKhQZknDnGjNusHNTva61lcbwwaSHjYSiit2yexdtlsfvl5Luj8hwWwSW+s98xgBJOCFbbAWjGENMEqmF79P+gm2M9nmUFAlG754QEuE/26Xwjr0wSvxsUugw2xC2bN/zUNC7en+GRk30r0oKgsW5JF7Io0ZGpD0IYYh4enqD7qJq/l74Fd0U6bXvAvz9H0noGgAKD/Nrd//WJxPZ/7s/7Yuge/5lXp6sI5wz7aC1QP4eCXvHFsWECgcAFL7t3cSjsK6NwdCzOqZuDnHblZjpShtKgVQhpYFZbW79+oprhF/Yz3DvTv0o9sXTDDenwPsElPuJZVrm5aeXd7QoLBFDoz7noJkL2I2jFSRsn5ezGbG1LfWTI91kYqVlQVjaaBPJuMdbq8Ut7I9VhxyeBObDyhBORZLiIBRiJITzWgac9pxzZg886O3dZb/fzQQbKQf8BUI8nFMY670/Rff77/yUTydhAL+JoEbKZQR4jHU9GB0yCv7Vi3xt21lkCgcEAiPsPUblz61BwZA6fwqbS7aosoB4TzvOah2H+Uz16gAoc3IpqFayEg2gJyD5KI04W1EBfKYC9/tUSBQGTV4dtyRdeR16bR72VXxfG2KNQ7fVCdbEmIdaB6xzjhbb8kwzdc2pdLM02ty0Rrcule+uaZ4PkUCPfLihpg/mv+rBs8zV3Is6ffRyUcfuGNeTlzadG26viUuWnVcABwX9VPwuVS7xXAxlj7lqXx56665OTnHYuHA+f1cW2B60JDD1P77jA";
+
+        String sign = PaymentSigner.sign(params, privateKey);
+
+        System.out.println("sign : " + sign);
+    }
+
+    public static String sign(Map<String, String> params, String privateKeyStr) throws Exception {
+        Map<String, String> filtered = new LinkedHashMap<>();
+        for (Map.Entry<String, String> e : params.entrySet()) {
+            String key = e.getKey();
+            String val = e.getValue();
+            if (val == null || val.isEmpty()) continue;
+            filtered.put(key, val);
+        }
+
+        List<String> keys = new ArrayList<>(filtered.keySet());
+        Collections.sort(keys);
+
+        StringBuilder raw = new StringBuilder();
+        for (int i = 0; i < keys.size(); i++) {
+            if (i > 0) raw.append('&');
+            raw.append(keys.get(i)).append('=').append(filtered.get(keys.get(i)));
+        }
+        System.out.println("rawRequest = " + raw);
+
+        byte[] keyBytes = Base64.getDecoder().decode(privateKeyStr);
+        PKCS8EncodedKeySpec spec = new PKCS8EncodedKeySpec(keyBytes);
+        PrivateKey privateKey = KeyFactory.getInstance("RSA").generatePrivate(spec);
+
+        Signature sig = Signature.getInstance("RSASSA-PSS");
+        sig.setParameter(new PSSParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA256, 32, 1));
+        sig.initSign(privateKey);
+        sig.update(raw.toString().getBytes("UTF-8"));
+        byte[] signBytes = sig.sign();
+
+        return Base64.getEncoder().encodeToString(signBytes);
+    }
+}

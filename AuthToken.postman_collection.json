@@ -1,0 +1,152 @@
+{
+  "info": {
+    "_postman_id": "c3a1e7b2-6f44-4d18-9a20-auth-token-sso",
+    "name": "AuthToken SSO",
+    "description": "Validation du token SSO reçu par le mini-programme.\n\nPOST http://41.188.122.234:30001/payment/gateway/payment/v1/auth/authToken\n\nLe timestamp et le nonce sont régénérés à chaque envoi.\nLa signature est vide : Huawei n'a pas encore fourni la clé. L'appel peut quand même partir pour voir le message réel du testbed.\n\nDeux formes du token sont prévues, car la documentation ne dit pas si le préfixe InApp: fait partie de access_token.\nRemplace access_token par un token frais ouvert depuis le partner app si celui-ci a expiré.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://41.188.122.234:30001/payment/gateway/payment/v1/auth/authToken"
+    },
+    {
+      "key": "appid",
+      "value": "1000000208"
+    },
+    {
+      "key": "access_token",
+      "value": "InApp:9f798b339b6e38801e43fea75c935269747b7763b7c7df2a"
+    },
+    {
+      "key": "access_token_sans_prefixe",
+      "value": "9f798b339b6e38801e43fea75c935269747b7763b7c7df2a"
+    },
+    {
+      "key": "trade_type",
+      "value": "InApp"
+    },
+    {
+      "key": "resource_type",
+      "value": "OpenId"
+    },
+    {
+      "key": "sign_type",
+      "value": "SHA256WithRSA"
+    },
+    {
+      "key": "sign",
+      "value": ""
+    },
+    {
+      "key": "version",
+      "value": "1.0"
+    },
+    {
+      "key": "timestamp",
+      "value": ""
+    },
+    {
+      "key": "nonce_str",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';",
+          "let nonce = '';",
+          "for (let i = 0; i < 32; i += 1) nonce += alphabet.charAt(Math.floor(Math.random() * alphabet.length));",
+          "pm.collectionVariables.set('timestamp', String(Math.floor(Date.now() / 1000)));",
+          "pm.collectionVariables.set('nonce_str', nonce);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "authToken — token reçu (InApp:…)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"timestamp\": \"{{timestamp}}\",\n  \"method\": \"payment.authtoken\",\n  \"nonce_str\": \"{{nonce_str}}\",\n  \"sign_type\": \"{{sign_type}}\",\n  \"sign\": \"{{sign}}\",\n  \"version\": \"{{version}}\",\n  \"biz_content\": {\n    \"appid\": \"{{appid}}\",\n    \"access_token\": \"{{access_token}}\",\n    \"trade_type\": \"{{trade_type}}\",\n    \"resource_type\": \"{{resource_type}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}",
+        "description": "Envoie le token exactement comme le partner app l'a mis dans l'adresse : InApp: suivi de la valeur."
+      }
+    },
+    {
+      "name": "authToken — token sans le préfixe InApp:",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"timestamp\": \"{{timestamp}}\",\n  \"method\": \"payment.authtoken\",\n  \"nonce_str\": \"{{nonce_str}}\",\n  \"sign_type\": \"{{sign_type}}\",\n  \"sign\": \"{{sign}}\",\n  \"version\": \"{{version}}\",\n  \"biz_content\": {\n    \"appid\": \"{{appid}}\",\n    \"access_token\": \"{{access_token_sans_prefixe}}\",\n    \"trade_type\": \"{{trade_type}}\",\n    \"resource_type\": \"{{resource_type}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}",
+        "description": "Même appel, avec seulement la partie après InApp:. À lancer si le premier appel refuse le token."
+      }
+    },
+    {
+      "name": "authToken — sign_type HmacSHA256",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"timestamp\": \"{{timestamp}}\",\n  \"method\": \"payment.authtoken\",\n  \"nonce_str\": \"{{nonce_str}}\",\n  \"sign_type\": \"HmacSHA256\",\n  \"sign\": \"{{sign}}\",\n  \"version\": \"{{version}}\",\n  \"biz_content\": {\n    \"appid\": \"{{appid}}\",\n    \"access_token\": \"{{access_token}}\",\n    \"trade_type\": \"{{trade_type}}\",\n    \"resource_type\": \"{{resource_type}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}",
+        "description": "La documentation officielle indique SHA256WithRSA. L'exemple JSON indique HmacSHA256. Cette requête sert à comparer la réponse du testbed."
+      }
+    }
+  ]
+}

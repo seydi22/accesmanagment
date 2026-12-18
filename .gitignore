@@ -1,0 +1,11 @@
+node_modules
+dist
+public
+.vercel
+*.log
+.DS_Store
+.env
+sso-private-key.pem
+sso-private-key.b64
+new element/testbed_private_key.txt
+AuthToken.local.postman_collection.json

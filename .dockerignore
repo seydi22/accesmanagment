@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.vercel
+.env
+*.pem
+*.b64
+new element
+*.docx
+*.pdf
+*.zip
+*.log

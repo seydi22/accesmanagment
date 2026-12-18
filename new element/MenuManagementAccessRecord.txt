@@ -1,0 +1,371 @@
+
+
+https://41.188.122.234:38443/apiaccess/payment/gateway/payment/v1/staff/queryMenuPermission
+
+
+request body:
+{
+    "timestamp": "1563161657",
+    "method": "payment.querystaffmenu",
+    "nonce_str": "5K8264ILTKCH16CQ2502SI8ZNMTM677B",
+    "sign_type": "SHA256withRSA",
+    "sign": "LglXRE7bXNHgAgRArzma6AmUfhBU8defhVPNVWhjKQjkmO1ju6JXPBa9vFYgGRtZTC8dQ04XSDf+sO7yiSmuAOqM3HP0ixDXHyhg10uQoDL+vhte0ATn5hV+p/SN9a4cNyi4AKHPPO5Lw2ttwcqYxnSM9/AgatCwAjUXjvp5gQyTrwK0jmPkwzUTOqoxbLk1Qc21oPtpUGB3GCYryFG63ae6Rb4mwEkBDORbhfs2V3v10p6gMsBlkL99QpAY+nmsrKP1oIE1FO9+447wlsLh1IgEN4u2KKx4hH7M7OIY68oNaPLy40tdyUM28znExnaww+2gMQIrNLdYc/f7g9Wn4vT3dV8c56iLGfcs3RdthMD7Wl3TObinEw+GbgVflatdWo/u5d/yfML33yOAhOPWKUVBks62CpUhDp2nHhh5L7A/Y8VUlKGp1smHHgnZARv4emFKeLzqv8ALlG3jmHc2gdxuSUaqMF0jPvEAKZHYePHuvrrjyxLbW4wXQhBp9QEP",
+    "version": "1.0",
+    "biz_content": {
+        "appid": "1358617608268801",
+        "merch_code": "222444",
+        "receiverIdentifier": "123123",
+        "receiverIdentifierType": "05",
+        "receiverShortCode": "222444",
+        "initiatorIdentifierType": "05",
+        "initiatorIdentifier": "22244225512",
+        "initiatorShortCode": "222444",
+        "language": "en"
+    }
+}
+
+response body:
+{
+    "code": "0",
+    "msg": "Operation success.",
+    "nonce_str": "6c45a0e80a00490f9037705929b79aa9",
+    "sign": "B5Xw3sr3QoPNqkSY9TQ3rt9gnUCMzA07K/tbyeTVIAshEpbYCqT+4PWxuZQXAKaocgYeDrV0Kinkus7+e6X0lZHgPF0Toj5SEEUEW5+kqsc0nyiJBcsVvpWkm2tiHdUZ8/s+9amW0/2J41VzIy5pZRJ7ZgUffR/Ukc+cxgGUKBMtivgCnMTqLnQVk0LL/65ymZrx3q42hknGZNFiEjUteyVu/hKqadZc9vE/1EkcsZnEbACMtS+7KbUuT7igDpkQKgUP803N1B0OMn2AzrEM/Mh0ixbWqdF45x06D3nSxXiBpe65FNt+U/rm1Ah25As/zceAqh9pl7dxkHG+BY4xSmHwW5LSJOKWXH7iwB0rvYqWERp5c3h6AIpgPVJ5kdc+ttqX9E04rsPDFMHJ5Rv8hIbsZqn+GRYI5jbPFnOX8x9+JHoO+nQFNBCNmTvtbkQdjD2ImSnkzPvETtclLf36uUJOCEsGIjXlDLRXVzc8qf84ziCmH0u6YZjdt8dSaotm8PCOVIc+DKcdCLIFw8+xRxJNyKhHOJ4XUbfKAZqSCpw98UWDCiPiUKtRMVgus/aBVAmDAWTdaIJpOGuwAE01KsjqV+wNGZSoXhd2pzZmFbPM46OIKx9bxYH/Q3AFRVs0SBnc+cqbe4iKOpeq0mOQA5You5QX1+CaIMzt/q9wuy8=",
+    "sign_type": "SHA256withRSA",
+    "biz_content": {
+        "language": "en",
+        "receiverIdentifier": "123123",
+        "receiverIdentifierType": "05",
+        "receiverShortCode": "222444",
+        "menuPermissions": [
+            {
+                "funcId": "CashIn",
+                "funcName": "Cash in",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "CashOut",
+                "funcName": "Cash Out",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "CustomerRegistration",
+                "funcName": "Customer Registration",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Receive",
+                "funcName": "Receive",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Recharge",
+                "funcName": "Recharge",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Gimtel",
+                "funcName": "Gimtel",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Pending Transaction",
+                "funcName": "Pending Transaction",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BillPayment",
+                "funcName": "Bill Payment",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Self-Authentication",
+                "funcName": "Authentication",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BusinessInitiateCashIn",
+                "funcName": "Business Initiate Cash In",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BusinessApproveCashIn",
+                "funcName": "Business Approve Cash In",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Business Cash Out",
+                "funcName": "Business Cash Out",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Choose Language",
+                "funcName": "Choose Language",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Pin Management",
+                "funcName": "Pin Management",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Privacy settings",
+                "funcName": "Policy Settings",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Help & Feedback",
+                "funcName": "Help",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Share App",
+                "funcName": "Share App",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "About",
+                "funcName": "About",
+                "funcPermission": "1"
+            }
+        ]
+    }
+}
+
+-------------------------------------------
+
+https://41.188.122.234:38443/apiaccess/payment/gateway/payment/v1/staff/updateMenuPermission
+
+request body:
+
+{
+    "timestamp": "1563161657",
+    "method": "payment.querystaffmenu",
+    "nonce_str": "5K8264ILTKCH16CQ2502SI8ZNMTM677B",
+    "sign_type": "SHA256withRSA",
+    "sign": "qs8pTwHpcofqwJlieAox2rM0ZlSM7uXEz8hOWkBrgt/8e8fcOM5Q1XH9DwXqA9flkco1Js8EV7eshh+FryJe+RHA+ktoyl+rQPQOPD/FXhhJlwHJ6MFPf7D1Szt2aulcecjasa/kXD3THtZ4adVVi3+yM+gTv3wzfe7dhCSO7A9m1h0FbTztOyr/S7EV5p1tuFYB7Grx2LWJPdy8CLJYxf2bV0+Yg1NQ1Z4r6BpVIpqNt83YEtEmmGXiQnDGfiqS1V/pVuQysJ4liZOuYxx3KXlIm3tq3FjfrVRSOCFXtsm3niyoo7Zs12f4OwU/m53bGy4g5ZO4dG7s35QcB9sqKLn2mp5pUT8v+9XcYQCZCXuw5h3c1I4W0WVd1E5XbtUTAege/0ZRQ3uEXajGkT6i9C1Khv+e27MM+I6hbPu7cGePw3KaqdS/25JYWduPIVUkVzm88fXUAYEGIx1s+rZLVrPRvl7qMTI9J3CPxYBNoZWzynKziNz2othwYuszxbe9",
+    "version": "1.0",
+    "biz_content": {
+		"appid": "1358617608268801",
+        "merch_code": "222444",
+        "receiverIdentifier": "123123",
+        "receiverIdentifierType": "05",
+        "receiverShortCode": "222444",
+        "initiatorIdentifierType": "05",
+        "initiatorIdentifier": "22244225512",
+        "initiatorShortCode": "222444",
+        "menuPermissions": [
+            {
+                "funcId": "CashIn",
+                "funcName": "Cash in",
+                "funcPermission": "0"
+            },
+            {
+                "funcId": "CashOut",
+                "funcName": "Cash Out",
+                "funcPermission": "0"
+            },
+            {
+                "funcId": "CustomerRegistration",
+                "funcName": "Customer Registration",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Receive",
+                "funcName": "Receive",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Recharge",
+                "funcName": "Recharge",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Gimtel",
+                "funcName": "Gimtel",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Pending Transaction",
+                "funcName": "Pending Transaction",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BillPayment",
+                "funcName": "Bill Payment",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Self-Authentication",
+                "funcName": "Authentication",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BusinessInitiateCashIn",
+                "funcName": "Business Initiate Cash In",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BusinessApproveCashIn",
+                "funcName": "Business Approve Cash In",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Business Cash Out",
+                "funcName": "Business Cash Out",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Choose Language",
+                "funcName": "Choose Language",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Pin Management",
+                "funcName": "Pin Management",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Privacy settings",
+                "funcName": "Policy Settings",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Help & Feedback",
+                "funcName": "Help",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Share App",
+                "funcName": "Share App",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "About",
+                "funcName": "About",
+                "funcPermission": "1"
+            }
+        ]
+    }
+}
+
+response body:
+
+{
+    "code": "0",
+    "msg": "Operation success.",
+    "nonce_str": "5827d51a0388425a87a20b5adba2a87a",
+    "sign": "BbBeeV4G+f5XkILlMauhlUiF/EPikouk5PRkVl94gjiwCxvK4GRuslbxDFJH7ArJNdZW1JVN5C59RkivRntSRb+QrW3ADAd7U1ImFl8bv9qMrX6BZp6Fq8Bg/ZVeP6Aa0u76wOgIIK8sOC6ql0q/E+kQ3LE/ckdMKxMur6orP8oLiXtFTtQFxygiwVxQ1SmFDAA+0rRrppisuS2+3lYyNVtyrg4ZTNz/5jyx1VBYYWNNM4GjnwPBCGCqgx6+Yovgqea4NeQqVgJYlAKdTLH/IPxT4ryA8qtGEPsTEFWpIKfkHWVvEVPdzvTelGq4eLcJy0x7uM/q5OU+qDp+0JY11i3QN9uKazYJL0tQ89wOy4QyZME/xECsAy87FBxAEOGWeRxH4Y0KWLD+sB4jviY+Ri94TEhbxuXs5flkscLcxtjmzrkj91L+M8Nm0LPDNBXxcYkuwly9pEQz+grxHI9H7IhhLRk5NGIJGmAvaO0D5iJIzD8aMUoSd++AGm5wBMG39GKQdjl00Kt607AGIb3og5P8Y+/C2OSFQzhxwaleEOmAjrdrzmHYs3uL1VM5QkUJSbbRwpAQPMh3q3TzS89ouIGCUSP28J09Y4hf4pM+AvclS6imMMOFe7lSAl1dLilY4TXJ30uazUMttSRcCELOkeauEM/Jjl47GYQbSGz5DRo=",
+    "sign_type": "SHA256withRSA"
+}
+
+---------------------
+
+
+validate body:
+
+
+{
+    "code": "0",
+    "msg": "Operation success.",
+    "nonce_str": "2c5b6f5ab7c54c90920622c0e053eb47",
+    "sign": "FYjPM+C4eZVN27rMSqXzTs/cCzqn0aS52ohpV6lwNXRafl4eomsbuczvgLip0IGqIbDJzo4K6ijncj9R1tLtM21MpI+xrSEUuciKFzrsLGZ5b809Rcw+r517TxqpUwMnf4MXMpgQhr+Os2ZTX8mzkx2s95auxNnw33vLgNq0MPGN6G8VNA7pXpY0iOSnsuhdx9xAx3QjMBSwgC726Gfmw17/53kGb8Jbk+cGGo23GMNoY1ff9BneXW1L/r4CUCNcFeHMDb1a4cZ26dGoG3Cs6NzDutBXZJ19IfeARzT48IlDQDdDEMxpwRcS3xV+jrxLrUF+rYtU8s9yBXsHImIKxq03wVj+DSWKSvkArYubyftY2I4CVrA8/bfmQJOMHPDmyfGSd0QLNB0I5atzGscx7aTLrGF4/25y3jIrrJsk1AcQ++qV0n4w3NbKBchxFVneY43PrqQPKcWwN/4IToF36YF6IwUGz/Y0j4Pysptp2U852ViJOO2ODCpo41zux12YnKmVr9ImnyiACJl/u5p585f9IJhLfalZcumuxELlh9rGsAqp5brtXpptImHiae61F4srIRwxjof6U7gWZnyjcdU+nHcvxegykr5K0xgV4p4Df3q15T5U39d8GmI65T08MiVc3DRuSuH54WPW/aR92ZavCqRm1pK00+6B6ZMepSY=",
+    "sign_type": "SHA256withRSA",
+    "biz_content": {
+        "language": "en",
+        "receiverIdentifier": "123123",
+        "receiverIdentifierType": "05",
+        "receiverShortCode": "222444",
+        "menuPermissions": [
+            {
+                "funcId": "CashIn",
+                "funcName": "Cash in",
+                "funcPermission": "0"
+            },
+            {
+                "funcId": "CashOut",
+                "funcName": "Cash Out",
+                "funcPermission": "0"
+            },
+            {
+                "funcId": "CustomerRegistration",
+                "funcName": "Customer Registration",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Receive",
+                "funcName": "Receive",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Recharge",
+                "funcName": "Recharge",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Gimtel",
+                "funcName": "Gimtel",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Pending Transaction",
+                "funcName": "Pending Transaction",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BillPayment",
+                "funcName": "Bill Payment",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Self-Authentication",
+                "funcName": "Authentication",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BusinessInitiateCashIn",
+                "funcName": "Business Initiate Cash In",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "BusinessApproveCashIn",
+                "funcName": "Business Approve Cash In",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Business Cash Out",
+                "funcName": "Business Cash Out",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Choose Language",
+                "funcName": "Choose Language",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Pin Management",
+                "funcName": "Pin Management",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Privacy settings",
+                "funcName": "Policy Settings",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Help & Feedback",
+                "funcName": "Help",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "Share App",
+                "funcName": "Share App",
+                "funcPermission": "1"
+            },
+            {
+                "funcId": "About",
+                "funcName": "About",
+                "funcPermission": "1"
+            }
+        ]
+    }
+}

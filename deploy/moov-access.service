@@ -1,0 +1,16 @@
+[Unit]
+Description=Moov Money — Gestion des accès
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/moov-access
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/node server/index.js --prod
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
