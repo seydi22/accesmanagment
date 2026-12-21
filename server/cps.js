@@ -66,7 +66,7 @@ function cpsConfig() {
     orgReceiverId: process.env.CPS_RECEIVER_IDENTIFIER || '',
     shortCode: process.env.CPS_SHORT_CODE || process.env.CPS_RECEIVER_IDENTIFIER || '',
     resultUrl: process.env.CPS_RESULT_URL || '',
-    roleId: process.env.CPS_OPERATOR_ROLE_ID || '500000000000011509',
+    roleId: process.env.CPS_OPERATOR_ROLE_ID || '',
     roleExpiry: process.env.CPS_OPERATOR_ROLE_EXPIRY_DATE || '20990320',
     language: process.env.CPS_OPERATOR_LANGUAGE_CODE || 'en',
     authType: process.env.CPS_OPERATOR_AUTH_TYPE || '02',

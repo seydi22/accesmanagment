@@ -2,18 +2,18 @@ export const OPERATOR_ROLE_GROUPS = [
   {
     id: 'agent',
     labelKey: 'role.group.agent',
-    roles: [{ id: '500000000000012710', nameKey: 'role.agentUser' }],
+    roles: [{ id: '500000000000012510', nameKey: 'role.agentUser' }],
   },
   {
     id: 'large',
     labelKey: 'role.group.large',
     hintKey: 'role.group.largeHint',
-    roles: [{ id: '500000000000012810', nameKey: 'role.merchantUser' }],
+    roles: [{ id: '500000000000012514', nameKey: 'role.merchantUser' }],
   },
   {
     id: 'small',
     labelKey: 'role.group.small',
-    roles: [{ id: '500000000000012811', nameKey: 'role.personalUser' }],
+    roles: [{ id: '500000000000012512', nameKey: 'role.personalUser' }],
   },
 ]
 
@@ -22,22 +22,25 @@ export const OPERATOR_ROLE_IDS = new Set(OPERATOR_ROLE_GROUPS.flatMap((group) =>
 const CATEGORIES = [
   {
     id: 'agent',
-    userRoleId: '500000000000012710',
-    markers: ['500000000000012710', '500000000000012709', '500000000000011510'],
+    userRoleId: '500000000000012510',
+    markers: ['500000000000012510', '500000000000012509', '500000000000012710', '500000000000012709', '500000000000011510'],
   },
   {
     id: 'large',
-    userRoleId: '500000000000012810',
-    markers: ['500000000000012810', '500000000000012809', '500000000000011509'],
+    userRoleId: '500000000000012514',
+    markers: ['500000000000012514', '500000000000012513', '500000000000012810', '500000000000012809', '500000000000011509'],
   },
   {
     id: 'small',
-    userRoleId: '500000000000012811',
-    markers: ['500000000000012811', '500000000000012711'],
+    userRoleId: '500000000000012512',
+    markers: ['500000000000012512', '500000000000012511', '500000000000012811', '500000000000012711'],
   },
 ]
 
 const ADMIN_ROLE_IDS = new Set([
+  '500000000000012509',
+  '500000000000012513',
+  '500000000000012511',
   '500000000000012709',
   '500000000000012809',
   '500000000000012711',
