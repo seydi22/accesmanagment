@@ -2,6 +2,11 @@ import { callSignedApi } from './sso.js'
 
 const METHOD = 'payment.querystaffmenu'
 
+const RECORDED_ADMIN = {
+  '222444': '22244225512',
+  '000445': '44486714',
+}
+
 function fail(status, code, message) {
   const error = new Error(message)
   error.status = status
@@ -12,10 +17,10 @@ function fail(status, code, message) {
 function menuContext(session, receiverIdentifier, language) {
   const shortCode = String(session?.shortCode || '').trim()
   const appid = String(session?.identityId || session?.merchantAppId || '').trim()
-  const fromToken = String(session?.walletOrgOperatorIdentityId || session?.identifier || '').trim()
-  const recordedAdmin = shortCode === '222444' ? '22244225512' : ''
-  const initiatorIdentifier = fromToken || recordedAdmin
-  console.log(`[Menus] initiateur=${fromToken ? 'jeton' : recordedAdmin ? 'dossier' : 'absent'}`)
+  const recordedAdmin = RECORDED_ADMIN[shortCode] || ''
+  const operatorFromToken = String(session?.identifier || '').trim()
+  const initiatorIdentifier = recordedAdmin || operatorFromToken
+  console.log(`[Menus] initiateur=${recordedAdmin ? 'dossier' : operatorFromToken ? 'jeton' : 'absent'}`)
   const receiver = String(receiverIdentifier || '').trim()
   if (!session?.token || !shortCode) throw fail(401, 'error.session', 'La session partner app est absente.')
   if (!appid) throw fail(422, 'error.menuIdentity', 'Huawei n’a pas renvoyé l’identifiant de l’organisation.')
