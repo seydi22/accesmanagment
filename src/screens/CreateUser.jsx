@@ -76,8 +76,12 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
 
   function back() {
     setError('')
-    if (step === 0 || done) onBack()
-    else setStep((current) => current - 1)
+    if (step === 0 || done) {
+      onBack()
+      return false
+    }
+    setStep((current) => current - 1)
+    return true
   }
 
   useEffect(() => {
@@ -89,7 +93,7 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
 
   if (done) {
     return (
-      <section className="screen done-screen">
+      <section className="screen screen-sub done-screen">
         <div className="success-mark" aria-hidden="true">
           ✓
         </div>
@@ -111,10 +115,7 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
   const current = STEPS[step]
 
   return (
-    <section className="screen">
-      <button type="button" className="back" onClick={back}>
-        {t('app.back')}
-      </button>
+    <section className="screen screen-sub">
       <ol className="steps" aria-label={t('create.progressLabel')}>
         {STEPS.map((item, index) => (
           <li key={item} className={index === step ? 'is-current' : index < step ? 'is-done' : ''} />
@@ -137,7 +138,7 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
       >
         {step === 0 ? (
           <label className="field">
-            <span>MSISDN</span>
+            <span>{t('step.msisdn.title')}</span>
             <input
               inputMode="numeric"
               autoComplete="tel"
@@ -155,7 +156,7 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
 
         {step === 1 ? (
           <label className="field">
-            <span>OTP</span>
+            <span>{t('step.otp.title')}</span>
             <input
               className="otp"
               inputMode="numeric"
@@ -191,7 +192,7 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
 
         {step === 3 ? (
           <label className="field">
-            <span>NNI</span>
+            <span>{t('step.nni.title')}</span>
             <input
               inputMode="numeric"
               autoFocus

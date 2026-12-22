@@ -1,6 +1,5 @@
 :root {
   --yellow: #ffcc00;
-  --blue: #2f80ed;
   --ink: #1a1a1a;
   --muted: #8d939c;
   --line: #eceff3;
@@ -12,7 +11,7 @@
   --off-bg: #f0f1f3;
   --danger: #d92d20;
   --shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
-  font-family: "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   color: var(--ink);
   background: var(--bg);
 }
@@ -98,14 +97,50 @@ main {
 }
 
 .screen {
-  padding: 18px 16px 108px;
+  padding: 10px 16px 108px;
+}
+
+.screen-sub {
+  padding-top: 48px;
 }
 
 .section-label {
   margin: 4px 2px 10px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  padding-right: 96px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
+}
+
+.search {
+  display: block;
+  margin: 0 0 12px;
+}
+
+.search input {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  padding: 12px 14px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
 .screen-intro h1,
@@ -155,7 +190,7 @@ main {
   text-align: left;
   border: 0;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 14px;
   box-shadow: var(--shadow);
 }
@@ -166,8 +201,8 @@ main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--blue);
-  color: white;
+  background: #fff4b8;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
   flex: none;
@@ -220,6 +255,29 @@ main {
   background: var(--off-bg);
 }
 
+.chevron {
+  flex: none;
+  color: #c5c8ce;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 8px;
+}
+
+.profile-card .cashier-name {
+  display: block;
+}
+
 .status-choices {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -244,23 +302,29 @@ main {
   font-weight: 700;
 }
 
-.status-choice.is-on {
-  border-color: #e0b400;
-  background: #fff4b8;
-  color: var(--ink);
+.status-choice.s-03.is-on {
+  border-color: #b7e0c8;
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.status-choice.s-02.is-on,
+.status-choice.s-08.is-on {
+  border-color: #d5d8de;
+  background: var(--off-bg);
+  color: #5c6370;
+}
+
+.status-choice.s-04.is-on,
+.status-choice.s-06.is-on {
+  border-color: #f3c2bd;
+  background: #fde8e6;
+  color: var(--danger);
 }
 
 .btn:disabled {
   opacity: 0.65;
   cursor: wait;
-}
-
-.back {
-  border: 0;
-  background: transparent;
-  color: var(--blue);
-  font-weight: 700;
-  padding: 0 0 14px;
 }
 
 .profile {
@@ -370,10 +434,11 @@ main {
 }
 
 .toggle-row.is-on .switch {
-  background: var(--blue);
+  background: var(--yellow);
 }
 
 .toggle-row.is-on .knob {
+  background: var(--ink);
   transform: translateX(20px);
 }
 
@@ -497,7 +562,7 @@ main {
 .btn {
   width: 100%;
   border: 0;
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 15px 16px;
   font-weight: 800;
 }
@@ -506,6 +571,32 @@ main {
   background: var(--yellow);
   color: var(--ink);
   border-radius: 12px;
+}
+
+.btn.ghost {
+  margin-top: 8px;
+  background: #f3f4f6;
+  color: var(--ink);
+  border-radius: 12px;
+}
+
+.confirm-card {
+  width: min(calc(100% - 32px), 398px);
+  margin: auto 16px 24px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 16px 16px;
+}
+
+.confirm-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.confirm-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.45;
 }
 
 .btn.primary:active {
@@ -525,8 +616,8 @@ main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--blue);
-  color: white;
+  background: var(--yellow);
+  color: var(--ink);
   font-size: 28px;
   margin-bottom: 14px;
 }
@@ -543,7 +634,7 @@ main {
   width: min(calc(100% - 32px), 398px);
   background: var(--ink);
   color: white;
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 12px 14px;
   font-weight: 700;
   box-shadow: var(--shadow);
@@ -552,7 +643,7 @@ main {
 .capsule {
   position: fixed;
   z-index: 35;
-  top: calc(env(safe-area-inset-top) + 6px);
+  top: calc(env(safe-area-inset-top) + 8px);
   right: max(8px, calc(50% - 215px + 8px));
   display: flex;
   align-items: center;

@@ -7,7 +7,7 @@ export function AppMark({ className = 'app-mark' }) {
   return (
     <svg className={className} viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="36" fill="#fff8d6" />
-      <path d="M58 18a30 30 0 0 1 8 22" fill="none" stroke="#2f80ed" strokeWidth="4.5" strokeLinecap="round" />
+      <path d="M58 18a30 30 0 0 1 8 22" fill="none" stroke="#1a1a1a" strokeWidth="4.5" strokeLinecap="round" />
       <path d="M24 50V30l16 12 16-12v20" fill="none" stroke="#1a1a1a" strokeWidth="4.2" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   )

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { apiUrl } from './api'
 import { establishSession, languageFromUrl, launchLanguage, launchToken } from './launch'
 import { displayName } from './mock'
@@ -23,6 +23,10 @@ export default function App() {
   const [booting, setBooting] = useState(true)
   const [chrome, setChrome] = useState({ title: t('app.name'), onBack: null })
   const publishChrome = useCallback((next) => setChrome(next), [])
+  const screenRef = useRef(screen)
+  const chromeRef = useRef(chrome)
+  screenRef.current = screen
+  chromeRef.current = chrome
 
   const loadOperators = useCallback(async () => {
     setLoadingList(true)
@@ -50,8 +54,8 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language
-    document.title = translate(language, 'app.name')
-  }, [language])
+    document.title = chrome.title || translate(language, 'app.name')
+  }, [language, chrome.title])
 
   useEffect(() => {
     let ignore = false
@@ -106,12 +110,40 @@ export default function App() {
   }, [booting])
 
   useEffect(() => {
+    window.history.replaceState({ screen: 'list' }, '')
+    function onPop() {
+      if (screenRef.current === 'create') {
+        const stay = chromeRef.current.onBack?.()
+        if (stay) window.history.pushState({ screen: 'create' }, '')
+        return
+      }
+      setScreen('list')
+      setSelectedId(null)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  useEffect(() => {
     if (screen === 'list') {
       setChrome({ title: t('app.name'), onBack: null })
     } else if (screen === 'permissions' && selected) {
-      setChrome({ title: displayName(selected, t('operator')), onBack: () => setScreen('list') })
+      const name = displayName(selected, t('operator'))
+      setChrome({ title: name === t('operator') ? t('detail.title') : name, onBack: () => setScreen('list') })
     }
   }, [screen, selected, language])
+
+  function openScreen(next, id = null) {
+    setSelectedId(id)
+    setScreen(next)
+    window.history.pushState({ screen: next, id }, '')
+  }
+
+  function returnToList() {
+    setScreen('list')
+    setSelectedId(null)
+    window.history.replaceState({ screen: 'list' }, '')
+  }
 
   function updateCashier(next) {
     setCashiers((current) => current.map((cashier) => (cashier.id === next.id ? next : cashier)))
@@ -131,23 +163,21 @@ export default function App() {
             loading={loadingList}
               error={listError}
               cashiers={cashiers}
-              onOpen={(id) => {
-                setSelectedId(id)
-                setScreen('permissions')
-              }}
-              onCreate={() => setScreen('create')}
+              onOpen={(id) => openScreen('permissions', id)}
+              onCreate={() => openScreen('create')}
             />
           ) : null}
 
           {screen === 'permissions' && selected ? (
             <Permissions
               cashier={selected}
-              onBack={() => setScreen('list')}
               onChange={updateCashier}
               onSave={(next, info) => {
                 updateCashier(next)
-                setToast(info?.menusChanged ? t('app.toastMenus') : t('app.toastStatus'))
-                setScreen('list')
+                if (info?.menusChanged || info?.statusChanged) {
+                  setToast(info?.menusChanged ? t('app.toastMenus') : t('app.toastStatus'))
+                }
+                returnToList()
                 if (info?.statusChanged) loadOperators()
               }}
             />
@@ -156,7 +186,7 @@ export default function App() {
           {screen === 'create' ? (
             <CreateUser
               onChrome={publishChrome}
-              onBack={() => setScreen('list')}
+              onBack={returnToList}
               onCreated={() => {
                 loadOperators()
               }}
