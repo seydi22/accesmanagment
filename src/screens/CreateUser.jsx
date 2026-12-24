@@ -116,6 +116,12 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
     return true
   }
 
+  function goToStep(index) {
+    if (busy || sendingOtp || index >= step) return
+    setError('')
+    setStep(index)
+  }
+
   useEffect(() => {
     onChrome({
       title: done ? t('create.added') : t(`step.${STEPS[step]}.title`),
@@ -149,9 +155,20 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
   return (
     <section className="screen screen-sub">
       <ol className="steps" aria-label={t('create.progressLabel')}>
-        {STEPS.map((item, index) => (
-          <li key={item} className={index === step ? 'is-current' : index < step ? 'is-done' : ''} />
-        ))}
+        {STEPS.map((item, index) => {
+          const reachable = index < step
+          return (
+            <li key={item} className={index === step ? 'is-current' : index < step ? 'is-done' : ''}>
+              <button
+                type="button"
+                disabled={!reachable || busy || sendingOtp}
+                aria-current={index === step ? 'step' : undefined}
+                aria-label={t('create.stepJump', { title: t(`step.${item}.title`) })}
+                onClick={() => goToStep(index)}
+              />
+            </li>
+          )
+        })}
       </ol>
 
       <div className="screen-intro">
@@ -178,7 +195,9 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
               placeholder="22 11 22 33"
               value={formatMsisdn(normalizeMsisdn(msisdn))}
               onChange={(event) => {
-                setMsisdn(normalizeMsisdn(event.target.value))
+                const nextMsisdn = normalizeMsisdn(event.target.value)
+                setMsisdn(nextMsisdn)
+                if (nextMsisdn !== normalizeMsisdn(msisdn)) setOtp('')
                 setError('')
               }}
             />

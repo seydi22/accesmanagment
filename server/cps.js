@@ -209,7 +209,6 @@ export function buildCreateOperatorXml(cfg, { msisdn, firstName, nni, originator
               <com:AuthenticationType>${xmlEscape(cfg.authType)}</com:AuthenticationType>
               ${username}
               <com:OperatorID>${xmlEscape(msisdn)}</com:OperatorID>
-              <com:MSISDN>${xmlEscape(msisdn)}</com:MSISDN>
             </com:AuthenticationItem>
           </req:AuthenticationTypeData>
           <req:SimpleKYCUpdateData>
