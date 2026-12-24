@@ -509,6 +509,22 @@ main {
   color: var(--muted);
 }
 
+.linkish {
+  justify-self: start;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.linkish:disabled {
+  color: var(--muted);
+  text-decoration: none;
+}
+
 .role-groups {
   display: grid;
   gap: 18px;

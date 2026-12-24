@@ -1,7 +1,7 @@
 import express from 'express'
 import fs from 'node:fs'
 import path from 'node:path'
-import { changeOrgOperatorStatus, createOrgOperator, listOrganizationOperators } from './cps.js'
+import { changeOrgOperatorStatus, createOrgOperator, listOrganizationOperators, sendOperatorOtp } from './cps.js'
 import { queryStaffMenus, updateStaffMenus } from './menus.js'
 import { resolveConnectedOrganization } from './sso.js'
 
@@ -131,6 +131,12 @@ export function createApp({ root, isProd, vite = null }) {
 
   app.get('/api/operators', (req, res) => {
     cpsRoute(res, () => listOrganizationOperators(organizationOf(req)))
+  })
+
+  app.post('/api/operators/otp', (req, res) => {
+    const { shortCode, ...body } = req.body || {}
+    void shortCode
+    cpsRoute(res, () => sendOperatorOtp(body))
   })
 
   app.post('/api/operators', (req, res) => {

@@ -16,6 +16,7 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [sendingOtp, setSendingOtp] = useState(false)
   const [reference, setReference] = useState('')
 
   function validate(index = step) {
@@ -27,6 +28,31 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
     return ''
   }
 
+  async function sendOtp() {
+    const localMsisdn = normalizeMsisdn(msisdn)
+    setSendingOtp(true)
+    setError('')
+    try {
+      const response = await fetch(apiUrl('/api/operators/otp'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ msisdn: localMsisdn }),
+      })
+      const data = await response.json()
+      if (!response.ok) {
+        setError(apiText(data, t, 'error.otpSend'))
+        return false
+      }
+      setOtp('')
+      return true
+    } catch {
+      setError(t('error.unreachable'))
+      return false
+    } finally {
+      setSendingOtp(false)
+    }
+  }
+
   async function next() {
     const message = validate()
     if (message) {
@@ -34,6 +60,11 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
       return
     }
     setError('')
+    if (step === 0) {
+      const sent = await sendOtp()
+      if (sent) setStep(1)
+      return
+    }
     if (step < STEPS.length - 1) {
       setStep((current) => current + 1)
       return
@@ -49,6 +80,7 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
           msisdn: localMsisdn,
           firstName: firstName.trim(),
           nni: digitsOnly(nni),
+          otp: digitsOnly(otp),
         }),
       })
       const data = await response.json()
@@ -171,6 +203,9 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
               }}
             />
             <small>{t('create.otpHint', { msisdn: formatMsisdn(normalizeMsisdn(msisdn)) })}</small>
+            <button type="button" className="linkish" disabled={sendingOtp || busy} onClick={sendOtp}>
+              {sendingOtp ? t('create.sendingOtp') : t('create.resendOtp')}
+            </button>
           </label>
         ) : null}
 
@@ -209,8 +244,8 @@ export function CreateUser({ onBack, onCreated, onChrome }) {
         {error ? <p className="error">{error}</p> : null}
 
         <div className="dock">
-          <button type="submit" className="btn primary" disabled={busy}>
-            {busy ? t('create.creating') : step === STEPS.length - 1 ? t('create.submit') : t('create.continue')}
+          <button type="submit" className="btn primary" disabled={busy || sendingOtp}>
+            {sendingOtp ? t('create.sendingOtp') : busy ? t('create.creating') : step === STEPS.length - 1 ? t('create.submit') : t('create.continue')}
           </button>
         </div>
       </form>

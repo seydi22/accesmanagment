@@ -90,6 +90,26 @@ function envelope(header, body) {
 </soapenv:Envelope>`
 }
 
+function asyncEnvelope(header, body) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:api="http://cps.huawei.com/cpsinterface/api_requestmgr" xmlns:req="http://cps.huawei.com/cpsinterface/request" xmlns:com="http://cps.huawei.com/cpsinterface/common">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <api:Request>
+      ${header}
+      ${body}
+    </api:Request>
+  </soapenv:Body>
+</soapenv:Envelope>`
+}
+
+function asyncCpsUrl(url) {
+  return String(url || '').replace('/SYNCAPIRequestMgrService', '/APIRequestMgrService')
+}
+
+const SMS_APPLICATION_CODE = 'ThirdParty'
+const SMS_FUNCTION_CODE = 'CreateOrgOperator'
+
 function headerXml(cfg, commandId, extras = {}) {
   const originator = extras.originator
     ? `<req:OriginatorConversationID>${xmlEscape(extras.originator)}</req:OriginatorConversationID>`
@@ -137,7 +157,28 @@ export function buildChangeStatusXml(cfg, { msisdn, status }) {
   return envelope(header, body)
 }
 
-export function buildCreateOperatorXml(cfg, { msisdn, firstName, nni, originator, roleId }) {
+export function buildSmsVcSendXml(cfg, { msisdn, transactionId }) {
+  const header = headerXml(cfg, 'SMSVCSend', { resultUrl: cfg.resultUrl })
+  const body = `<req:Body>
+        <req:Identity>
+          ${initiatorXml(cfg)}
+        </req:Identity>
+        <req:SMSVCSendRequest>
+          <req:ApplicationCode>${SMS_APPLICATION_CODE}</req:ApplicationCode>
+          <req:FunctionCode>${SMS_FUNCTION_CODE}</req:FunctionCode>
+          <req:CustomerAccount>${xmlEscape(msisdn)}</req:CustomerAccount>
+          <req:Destination>${xmlEscape(msisdn)}</req:Destination>
+          <req:DestinationType>1</req:DestinationType>
+          <req:Duration>100</req:Duration>
+          <req:TransactionID>${xmlEscape(transactionId)}</req:TransactionID>
+          <req:LanguageCode>${xmlEscape(cfg.language)}</req:LanguageCode>
+        </req:SMSVCSendRequest>
+        <req:Remark>CreateOrgOperator</req:Remark>
+      </req:Body>`
+  return asyncEnvelope(header, body)
+}
+
+export function buildCreateOperatorXml(cfg, { msisdn, firstName, nni, originator, roleId, verificationCode }) {
   const header = headerXml(cfg, 'CreateOrgOperator', {
     originator,
     resultUrl: '',
@@ -148,6 +189,11 @@ export function buildCreateOperatorXml(cfg, { msisdn, firstName, nni, originator
         <req:Identity>
           ${initiatorXml(cfg)}
         </req:Identity>
+        <req:Verification>
+          <req:ApplicationCode>${SMS_APPLICATION_CODE}</req:ApplicationCode>
+          <req:FunctionCode>${SMS_FUNCTION_CODE}</req:FunctionCode>
+          <req:VerificationCode>${xmlEscape(verificationCode)}</req:VerificationCode>
+        </req:Verification>
         <req:CreateOrgOperatorRequest>
           <req:ShortCode>${xmlEscape(cfg.shortCode)}</req:ShortCode>
           <req:LanguageCode>${xmlEscape(cfg.language)}</req:LanguageCode>
@@ -190,6 +236,46 @@ export function buildCreateOperatorXml(cfg, { msisdn, firstName, nni, originator
         </req:CreateOrgOperatorRequest>
       </req:Body>`
   return envelope(header, body)
+}
+
+async function postSms(xml) {
+  const cfg = cpsConfig()
+  let response
+  try {
+    response = await fetch(asyncCpsUrl(cfg.url), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/xml; charset=utf-8',
+        Accept: 'text/xml',
+        SOAPAction: 'SMSVCSend',
+      },
+      body: xml,
+      signal: AbortSignal.timeout(30000),
+    })
+  } catch (error) {
+    const wrapped = new Error('Le service Moov Money est injoignable.')
+    wrapped.status = 502
+    wrapped.code = 'error.unreachable'
+    wrapped.cause = error
+    throw wrapped
+  }
+
+  const text = await response.text()
+  const responseCode = readTag(text, 'ResponseCode')
+  const responseDesc = readTag(text, 'ResponseDesc')
+  const fault = readTag(text, 'faultstring')
+  const ok = response.ok && responseCode === '0'
+  console.log(`[CPS] SMSVCSend HTTP ${response.status} ResponseCode=${responseCode || '-'}`)
+  return {
+    ok,
+    status: ok ? 200 : response.ok ? 422 : 502,
+    error: ok ? '' : 'error.otpSend',
+    message: ok ? '' : responseDesc || fault || 'Le code SMS n’a pas pu être envoyé.',
+    resultCode: responseCode,
+    resultDesc: responseDesc,
+    conversationId: readTag(text, 'ConversationID'),
+    raw: text,
+  }
 }
 
 async function postCps(commandId, xml) {
@@ -357,11 +443,29 @@ export async function listOrganizationOperators(shortCode) {
   return result
 }
 
+export async function sendOperatorOtp(input = {}) {
+  const msisdn = toInternationalMsisdn(input.msisdn)
+  if (!msisdn) return { ok: false, status: 400, error: 'error.msisdnServer', message: 'Le MSISDN doit contenir 8 chiffres.' }
+
+  const cfg = cpsConfig()
+  const transactionId = `${timestamp()}${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`
+  const xml = buildSmsVcSendXml(cfg, { msisdn, transactionId })
+  const result = await postSms(xml)
+  delete result.raw
+  if (result.ok) result.message = 'Code envoyé par SMS.'
+  result.msisdn = msisdn
+  return result
+}
+
 export async function createOrgOperator(input = {}) {
   const msisdn = toInternationalMsisdn(input.msisdn)
   const firstName = String(input.firstName || '').trim()
   const nni = String(input.nni || '').replace(/\D/g, '')
+  const verificationCode = String(input.otp || input.verificationCode || '').replace(/\D/g, '')
   if (!msisdn) return { ok: false, status: 400, error: 'error.msisdnServer', message: 'Le MSISDN doit contenir 8 chiffres.' }
+  if (!/^\d{6}$/.test(verificationCode)) {
+    return { ok: false, status: 400, error: 'error.otp', message: 'Le code OTP contient 6 chiffres.' }
+  }
   if (!/^[\p{L}][\p{L}\s'’-]*$/u.test(firstName) || firstName.length < 2) {
     return { ok: false, status: 400, error: 'error.firstNameServer', message: 'Le prénom est invalide.' }
   }
@@ -384,7 +488,7 @@ export async function createOrgOperator(input = {}) {
     }
   }
   const originator = `S_${timestamp()}`
-  const xml = buildCreateOperatorXml(cfg, { msisdn, firstName, nni, originator, roleId })
+  const xml = buildCreateOperatorXml(cfg, { msisdn, firstName, nni, originator, roleId, verificationCode })
   const result = await postCps('CreateOrgOperator', xml)
   if (result.ok) result.message = 'Caissier créé sur Moov Money.'
   result.msisdn = msisdn
