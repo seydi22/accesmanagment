@@ -21,7 +21,6 @@ const params = new URLSearchParams(window.location.search)
 export const launchToken = (params.get('token') || '').trim()
 export const launchAppId = (params.get('appId') || params.get('appid') || '').trim()
 export const launchLanguage = normalizeLanguage(params.get('language') || storedLanguage())
-const launchQuery = Object.fromEntries(params.entries())
 const hadLanguage = params.has('language')
 
 if (launchToken) {
@@ -44,7 +43,7 @@ export function establishSession() {
       ? fetch(apiUrl('/api/session'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token: launchToken, language: launchLanguage, appId: launchAppId, query: launchQuery }),
+          body: JSON.stringify({ token: launchToken, language: launchLanguage, appId: launchAppId }),
         }).then(async (response) => ({ ok: response.ok, data: await response.json() }))
       : fetch(apiUrl('/api/session')).then(async (response) => ({ ok: response.ok, data: await response.json() }))
   }

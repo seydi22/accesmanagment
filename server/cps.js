@@ -31,6 +31,12 @@ export function toInternationalMsisdn(value) {
   return null
 }
 
+// Numéros mauritaniens uniquement pour l'envoi de SMS et la création.
+export function toLocalMsisdn(value) {
+  const msisdn = toInternationalMsisdn(value)
+  return msisdn && /^222[234]\d{7}$/.test(msisdn) ? msisdn : null
+}
+
 function readTag(xml, name) {
   const match = String(xml).match(new RegExp(`<(?:[\\w-]+:)?${name}>([\\s\\S]*?)</(?:[\\w-]+:)?${name}>`))
   return match ? match[1].trim() : ''
@@ -45,7 +51,6 @@ function cpsConfig() {
     'CPS_INITIATOR_SECURITY_CREDENTIAL',
   ]
   const missing = required.filter((key) => !process.env[key])
-  if (!process.env.CPS_SHORT_CODE && !process.env.CPS_RECEIVER_IDENTIFIER) missing.push('CPS_SHORT_CODE')
   if (missing.length) {
     const error = new Error(`Configuration CPS incomplète : ${missing.join(', ')}`)
     error.status = 500
@@ -63,8 +68,8 @@ function cpsConfig() {
     headerTimestamp: process.env.CPS_FIXED_TIMESTAMP || timestamp(),
     operatorIdentifierType: process.env.CPS_OPERATOR_IDENTIFIER_TYPE || '12',
     orgReceiverType: process.env.CPS_RECEIVER_IDENTIFIER_TYPE || '4',
-    orgReceiverId: process.env.CPS_RECEIVER_IDENTIFIER || '',
-    shortCode: process.env.CPS_SHORT_CODE || process.env.CPS_RECEIVER_IDENTIFIER || '',
+    orgReceiverId: '',
+    shortCode: '',
     resultUrl: process.env.CPS_RESULT_URL || '',
     roleId: process.env.CPS_OPERATOR_ROLE_ID || '',
     roleExpiry: process.env.CPS_OPERATOR_ROLE_EXPIRY_DATE || '20990320',
@@ -415,10 +420,14 @@ async function mapLimited(items, limit, worker) {
 }
 
 function orgConfig(shortCode) {
-  const cfg = cpsConfig()
   const code = String(shortCode || '').trim()
-  if (!code) return cfg
-  return { ...cfg, shortCode: code, orgReceiverId: code }
+  if (!code) {
+    const error = new Error('Ouvrez le mini-programme depuis l’application.')
+    error.status = 401
+    error.code = 'error.sessionRequired'
+    throw error
+  }
+  return { ...cpsConfig(), shortCode: code, orgReceiverId: code }
 }
 
 export async function listOrganizationOperators(shortCode) {
@@ -443,7 +452,7 @@ export async function listOrganizationOperators(shortCode) {
 }
 
 export async function sendOperatorOtp(input = {}) {
-  const msisdn = toInternationalMsisdn(input.msisdn)
+  const msisdn = toLocalMsisdn(input.msisdn)
   if (!msisdn) return { ok: false, status: 400, error: 'error.msisdnServer', message: 'Le MSISDN doit contenir 8 chiffres.' }
 
   const cfg = cpsConfig()
@@ -457,7 +466,7 @@ export async function sendOperatorOtp(input = {}) {
 }
 
 export async function createOrgOperator(input = {}) {
-  const msisdn = toInternationalMsisdn(input.msisdn)
+  const msisdn = toLocalMsisdn(input.msisdn)
   const firstName = String(input.firstName || '').trim()
   const nni = String(input.nni || '').replace(/\D/g, '')
   const verificationCode = String(input.otp || input.verificationCode || '').replace(/\D/g, '')

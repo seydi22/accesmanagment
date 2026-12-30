@@ -8,7 +8,14 @@ const root = process.cwd()
 loadEnv(path.join(root, '.env'))
 const require = createRequire(import.meta.url)
 const cli = require.resolve('vercel/dist/vc.js')
-const secrets = new Set(['CPS_PASSWORD', 'CPS_INITIATOR_SECURITY_CREDENTIAL'])
+const secrets = new Set([
+  'CPS_PASSWORD',
+  'CPS_INITIATOR_SECURITY_CREDENTIAL',
+  'SESSION_SECRET',
+  'SSO_APP_SECRET',
+  'SSO_PRIVATE_KEY_BASE64',
+  'SSO_MENU_PRIVATE_KEY_BASE64',
+])
 
 const keys = []
 for (const line of fs.readFileSync(path.join(root, '.env'), 'utf8').split(/\r?\n/)) {

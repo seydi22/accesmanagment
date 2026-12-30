@@ -2,9 +2,13 @@ import { callSignedApi } from './sso.js'
 
 const METHOD = 'payment.querystaffmenu'
 
-const RECORDED_ADMIN = {
-  '222444': '22244225512',
-  '000445': '44486714',
+// Format : MENU_ADMIN_INITIATORS=shortCode:identifiant,shortCode:identifiant
+function configuredAdmin(shortCode) {
+  for (const pair of String(process.env.MENU_ADMIN_INITIATORS || '').split(',')) {
+    const [code, admin] = pair.split(':').map((part) => part.trim())
+    if (code && code === shortCode && admin) return admin
+  }
+  return ''
 }
 
 function fail(status, code, message) {
@@ -17,12 +21,12 @@ function fail(status, code, message) {
 function menuContext(session, receiverIdentifier, language) {
   const shortCode = String(session?.shortCode || '').trim()
   const appid = String(session?.identityId || session?.merchantAppId || '').trim()
-  const recordedAdmin = RECORDED_ADMIN[shortCode] || ''
+  const recordedAdmin = configuredAdmin(shortCode)
   const operatorFromToken = String(session?.identifier || '').trim()
-  const initiatorIdentifier = recordedAdmin || operatorFromToken
-  console.log(`[Menus] initiateur=${recordedAdmin ? 'dossier' : operatorFromToken ? 'jeton' : 'absent'}`)
+  const initiatorIdentifier = operatorFromToken || recordedAdmin
+  console.log(`[Menus] initiateur=${operatorFromToken ? 'jeton' : recordedAdmin ? 'dossier' : 'absent'}`)
   const receiver = String(receiverIdentifier || '').trim()
-  if (!session?.token || !shortCode) throw fail(401, 'error.session', 'La session partner app est absente.')
+  if (!shortCode) throw fail(401, 'error.session', 'La session partner app est absente.')
   if (!appid) throw fail(422, 'error.menuIdentity', 'Huawei n’a pas renvoyé l’identifiant de l’organisation.')
   if (!initiatorIdentifier) {
     throw fail(422, 'error.menuIdentity', 'Huawei n’a pas renvoyé l’identifiant de l’opérateur connecté.')

@@ -52,11 +52,13 @@ export function CashierList({ cashiers, session, organization, loading, error, o
         <p className="count">{t(visible.length > 1 ? 'list.many' : 'list.one', { count: visible.length })}</p>
       )}
 
-      <div className="dock">
-        <button type="button" className="btn primary" onClick={onCreate}>
-          {t('list.add')}
-        </button>
-      </div>
+      {session?.authenticated ? (
+        <div className="dock">
+          <button type="button" className="btn primary" onClick={onCreate}>
+            {t('list.add')}
+          </button>
+        </div>
+      ) : null}
     </section>
   )
 }

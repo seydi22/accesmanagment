@@ -64,8 +64,8 @@ export default function App() {
         if (ignore) return
         setSession(data)
         if (!languageFromUrl() && data.language) setLanguage(data.language === 'en' ? 'en' : 'fr')
-        if (launchToken && (!ok || !data.shortCode)) {
-          setListError(data.message || translate(launchLanguage, 'error.session'))
+        if (!ok || !data.shortCode) {
+          setListError(apiText(data, (key, vars) => translate(launchLanguage, key, vars), launchToken ? 'error.session' : 'error.sessionRequired'))
           setLoadingList(false)
           setCashiers([])
           return
@@ -76,12 +76,8 @@ export default function App() {
       .catch(() => {
         if (ignore) return
         setSession({ authenticated: false })
-        if (launchToken) {
-          setListError(translate(launchLanguage, 'error.session'))
-          setLoadingList(false)
-          return
-        }
-        setSessionReady(true)
+        setListError(translate(launchLanguage, launchToken ? 'error.session' : 'error.unreachable'))
+        setLoadingList(false)
       })
     return () => {
       ignore = true

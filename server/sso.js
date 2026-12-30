@@ -18,7 +18,7 @@ function ssoConfig() {
     appKey: process.env.SSO_APP_KEY,
     appSecret: process.env.SSO_APP_SECRET,
     privateKey: process.env.SSO_PRIVATE_KEY_BASE64,
-    insecureTls: process.env.SSO_TLS_INSECURE === 'true',
+    ca: process.env.SSO_TLS_CA_BASE64 ? Buffer.from(process.env.SSO_TLS_CA_BASE64, 'base64') : undefined,
   }
 }
 
@@ -39,7 +39,8 @@ function postJson(url, headers, body) {
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(payload),
         },
-        rejectUnauthorized: !cfg.insecureTls,
+        rejectUnauthorized: true,
+        ca: cfg.ca,
         timeout: 20000,
       },
       (response) => {
@@ -66,6 +67,7 @@ function postJson(url, headers, body) {
       reject(error)
     })
     request.on('error', (cause) => {
+      console.error('[SSO] Connexion impossible :', cause.code || cause.message)
       const error = new Error('Le service d’identification Moov Money est injoignable.')
       error.status = 502
       error.code = 'error.unreachable'
@@ -96,8 +98,8 @@ function huaweiText(response) {
 function rejectHuawei(response, url, appId) {
   const body = huaweiText(response) || '(corps vide)'
   console.error(`[SSO] appId=${appId || 'absent'}\n${url}\nHTTP ${response.status}\n${body}`)
-  const error = new Error(`HTTP ${response.status}\n${body}`)
-  error.status = response.status >= 400 && response.status <= 599 ? response.status : 422
+  const error = new Error('Moov Money a refusé la demande.')
+  error.status = 422
   error.code = 'error.huawei'
   throw error
 }
